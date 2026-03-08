@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NIOR Café & Roastery — Premium café in Niti Khand, Indirapuram, Ghaziabad. Available on Zomato & Swiggy.">
+<meta name="theme-color" content="#0d0905">
+<title>NIOR Café & Roastery — Indirapuram</title>
+
+<!-- ── Shared stylesheet ── -->
+<link rel="stylesheet" href="styles.css">
+
+<style>
+/* ── Card image: real photo styles ── */
+.card-img {
+  height: 210px;
+  overflow: hidden;
+  position: relative;
+  background: #1a0f0a;
+}
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.23,1,0.32,1),
+              filter  0.55s ease;
+  filter: brightness(0.82) saturate(1.15) contrast(1.05);
+}
+.menu-card:hover .card-img img {
+  transform: scale(1.09);
+  filter: brightness(0.92) saturate(1.25) contrast(1.05);
+}
+/* Bottom-to-top vignette so card body reads cleanly */
+.card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 45%, rgba(13,9,5,0.60) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.card-badge { z-index: 3; }
+
+/* Shimmer while image loads */
+.card-img img[loading] {
+  background: linear-gradient(110deg, #2c1810 30%, #3d2214 50%, #2c1810 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     PAGE LOADER
+═══════════════════════════════════ -->
+<div class="loader" id="loader">
+  <div class="loader-logo">N</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">NIOR Café &amp; Roastery</div>
+</div>
+
+<!-- Custom cursor -->
+<div class="cursor"      id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ═══════════════════════════════════
+     NAVBAR
+═══════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <a href="#hero" class="nav-logo">
+    NIOR
+    <span>Café &amp; Roastery</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#reservation" class="nav-cta">Reserve Table</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-overlay" id="overlay"></div>
+<div class="mobile-menu"    id="mobileMenu">
+  <a href="#menu"        class="mob-link">Menu</a>
+  <a href="#about"       class="mob-link">Our Story</a>
+  <a href="#gallery"     class="mob-link">Gallery</a>
+  <a href="#services"    class="mob-link">Services</a>
+  <a href="#reservation" class="mob-link">Reserve</a>
+  <a href="#contact"     class="mob-link">Contact</a>
+</div>
+
+<!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+
+  <!-- floating beans -->
+  <div class="particle" style="width:8px;height:12px;background:rgba(200,134,10,.4);left:15%;animation-delay:0s;animation-duration:14s"></div>
+  <div class="particle" style="width:5px;height:8px;background:rgba(212,168,67,.3);left:25%;animation-delay:3s;animation-duration:11s"></div>
+  <div class="particle" style="width:10px;height:15px;background:rgba(200,134,10,.25);left:40%;animation-delay:6s;animation-duration:16s"></div>
+
+  <div class="hero-visual">
+    <div class="hero-circle"></div>
+    <!-- Animated SVG coffee cup -->
+    <svg class="hero-cup" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="200" cy="360" rx="130" ry="18" fill="rgba(44,24,16,.8)" stroke="rgba(212,168,67,.3)" stroke-width="1"/>
+      <ellipse cx="200" cy="355" rx="110" ry="12" fill="rgba(26,15,10,.6)"/>
+      <path d="M 100 180 Q 95 320 130 340 Q 200 360 270 340 Q 305 320 300 180 Z" fill="url(#cg)" stroke="rgba(212,168,67,.25)" stroke-width="1.5"/>
+      <ellipse cx="200" cy="180" rx="100" ry="22" fill="url(#rg)" stroke="rgba(212,168,67,.35)" stroke-width="1.5"/>
+      <ellipse cx="200" cy="182" rx="88"  ry="18" fill="url(#cofg)"/>
+      <path d="M 165 182 Q 175 170 200 182 Q 225 194 235 182 Q 225 175 200 178 Q 175 181 165 182Z" fill="rgba(245,237,224,.22)" opacity=".7"/>
+      <path d="M 300 220 Q 350 220 350 260 Q 350 300 300 300" stroke="rgba(212,168,67,.4)"  stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M 300 220 Q 340 220 340 260 Q 340 300 300 300" stroke="rgba(44,24,16,.8)"   stroke-width="8"  fill="none" stroke-linecap="round"/>
+      <!-- steam -->
+      <path d="M 170 155 Q 165 130 172 105 Q 179 80 174 55" stroke="rgba(245,237,224,.18)" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <animate attributeName="opacity" values="0;.5;0" dur="3s"   repeatCount="indefinite"/>
+      </path>
+      <path d="M 200 150 Q 195 122 202  94 Q 209 66 204 38" stroke="rgba(245,237,224,.15)" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <animate attributeName="opacity" values="0;.4;0" dur="3.5s" begin=".8s" repeatCount="indefinite"/>
+      </path>
+      <defs>
+        <linearGradient id="cg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#3d2214"/>
+          <stop offset="40%"  stop-color="#5c3420"/>
+          <stop offset="100%" stop-color="#2c1810"/>
+        </linearGradient>
+        <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#6b4030"/>
+          <stop offset="100%" stop-color="#3d2214"/>
+        </linearGradient>
+        <radialGradient id="cofg" cx="40%" cy="40%">
+          <stop offset="0%"   stop-color="#4a2c18"/>
+          <stop offset="100%" stop-color="#1a0f0a"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span>Indirapuram's Finest</span></div>
+    <h1>Crafted <em>Coffee.</em><br>Elevated<br>Experience.</h1>
+    <p class="hero-sub">Where every cup tells a story.</p>
+    <p>Tucked in the heart of Niti Khand, NIOR is a sanctuary for those who believe great coffee is not just a drink — it's an art form crafted with intention and soul.</p>
+    <div class="hero-buttons">
+      <a href="#reservation" class="btn btn-primary">✦ Reserve a Table</a>
+      <a href="#menu"        class="btn btn-outline">Explore Menu →</a>
+    </div>
+    <div class="delivery-badges">
+      <span>Also on</span>
+      <div class="badge badge-z">🔴 Zomato</div>
+      <div class="badge badge-s">🟠 Swiggy</div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">47+</span><span class="stat-label">Menu Items</span></div>
+    <div class="stat"><span class="stat-num">4.8★</span><span class="stat-label">Rating</span></div>
+    <div class="stat"><span class="stat-num">2K+</span><span class="stat-label">Happy Guests</span></div>
+  </div>
+  <div class="scroll-indicator"><div class="scroll-mouse"></div><span>Scroll</span></div>
+</section>
+
+<!-- ═══════════════════════════════════
+     MENU  — real Unsplash images
+═══════════════════════════════════ -->
+<section class="menu-section" id="menu">
+
+  <div class="section-header" data-reveal>
+    <span class="section-label">What We Brew</span>
+    <h2>Our <em style="font-style:italic;color:var(--gold)">Signature</em> Menu</h2>
+    <div class="gold-line"></div>
+    <p>Every item crafted with precision, passion, and the finest ingredients sourced from around the world.</p>
+  </div>
+
+  <div class="menu-tabs" data-reveal>
+    <button class="tab-btn active" data-cat="all">All</button>
+    <button class="tab-btn" data-cat="signature">☕ Signature Coffee</button>
+    <button class="tab-btn" data-cat="cold">🧊 Cold Brew</button>
+    <button class="tab-btn" data-cat="desserts">🍰 Artisan Desserts</button>
+    <button class="tab-btn" data-cat="breakfast">🥞 Breakfast</button>
+    <button class="tab-btn" data-cat="snacks">🥐 Snacks</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <!-- 1. Espresso Noir -->
+    <div class="menu-card visible" data-cat="signature" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="NIOR Espresso Noir — rich dark espresso in a white cup"
+          loading="lazy">
+        <span class="card-badge">Bestseller</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">NIOR Espresso Noir</div>
+        <div class="card-desc">Bold, rich, with dark chocolate and toasted hazelnut notes. A timeless classic in every sip.</div>
+        <div class="card-footer">
+          <div class="card-price">₹220 <span>/ cup</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Caramel Cortado -->
+    <div class="menu-card visible" data-cat="signature" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="Caramel Cortado — espresso with steamed milk and caramel"
+          loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Caramel Cortado</div>
+        <div class="card-desc">Equal parts espresso and steamed milk, swirled with house-made caramel and a hint of sea salt.</div>
+        <div class="card-footer">
+          <div class="card-price">₹280 <span>/ cup</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Matcha Latte -->
+    <div class="menu-card visible" data-cat="signature" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="Matcha Latte — ceremonial grade matcha with oat milk"
+          loading="lazy">
+        <span class="card-badge">New</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Matcha Latte</div>
+        <div class="card-desc">Ceremonial grade matcha whisked with oat milk, natural sweetness, and a dusting of green gold.</div>
+        <div class="card-footer">
+          <div class="card-price">₹320 <span>/ cup</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Cold Brew -->
+    <div class="menu-card visible" data-cat="cold" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="Midnight Cold Brew — smooth 18 hour steeped cold brew"
+          loading="lazy">
+        <span class="card-badge">Popular</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Midnight Cold Brew</div>
+        <div class="card-desc">18-hour steep. Smooth, bold, and unapologetically strong. Served over hand-chipped artisan ice.</div>
+        <div class="card-footer">
+          <div class="card-price">₹300 <span>/ glass</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Vanilla Cloud Float -->
+    <div class="menu-card visible" data-cat="cold" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="Vanilla Cloud Float — cold brew with whipped cream and vanilla"
+          loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Vanilla Cloud Float</div>
+        <div class="card-desc">Cold brew topped with velvety whipped cream, Madagascar vanilla, and toasted coconut flakes.</div>
+        <div class="card-footer">
+          <div class="card-price">₹360 <span>/ glass</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Dark Chocolate Torte -->
+    <div class="menu-card visible" data-cat="desserts" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="Dark Chocolate Torte — Belgian chocolate cake with espresso ganache"
+          loading="lazy">
+        <span class="card-badge">Chef's Pick</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Dark Chocolate Torte</div>
+        <div class="card-desc">Belgian 72% dark chocolate, espresso ganache centre, finished with cacao and edible gold dust.</div>
+        <div class="card-footer">
+          <div class="card-price">₹420 <span>/ slice</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Crème Brûlée -->
+    <div class="menu-card visible" data-cat="desserts" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="Café Crème Brûlée — espresso custard with caramel crust"
+          loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Café Crème Brûlée</div>
+        <div class="card-desc">Classic French custard infused with espresso, torched tableside to a perfect amber caramel crust.</div>
+        <div class="card-footer">
+          <div class="card-price">₹390 <span>/ piece</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Pancake Stack -->
+    <div class="menu-card visible" data-cat="breakfast" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="NIOR Pancake Stack — fluffy buttermilk pancakes with berries"
+          loading="lazy">
+        <span class="card-badge">Mornings Only</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">NIOR Pancake Stack</div>
+        <div class="card-desc">Fluffy buttermilk pancakes, seasonal berry compote, clotted cream, and house-made maple syrup.</div>
+        <div class="card-footer">
+          <div class="card-price">₹480 <span>/ plate</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Avocado Toast -->
+    <div class="menu-card visible" data-cat="breakfast" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1541519227354-08fa5d50c820?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="Avocado Toast Royale — sourdough with avocado and poached egg"
+          loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Avocado Toast Royale</div>
+        <div class="card-desc">Artisan sourdough, smashed avocado, microgreens, poached egg, truffle salt, and chilli flakes.</div>
+        <div class="card-footer">
+          <div class="card-price">₹390 <span>/ plate</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Butter Croissant -->
+    <div class="menu-card visible" data-cat="snacks" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="Butter Croissant — golden flaky French butter croissant"
+          loading="lazy">
+        <span class="card-badge">Fresh Daily</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Butter Croissant</div>
+        <div class="card-desc">72-hour laminated dough, golden French butter, impossibly flaky layers — served warm with preserve.</div>
+        <div class="card-footer">
+          <div class="card-price">₹180 <span>/ piece</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. Truffle Grilled Cheese -->
+    <div class="menu-card visible" data-cat="snacks" data-reveal>
+      <div class="card-img">
+        <img
+          src="https://images.unsplash.com/photo-1528736235302-52922df5c122?w=600&h=420&fit=crop&auto=format&q=80"
+          alt="Truffle Grilled Cheese — three-cheese blend with black truffle oil"
+          loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Truffle Grilled Cheese</div>
+        <div class="card-desc">Three-cheese blend, black truffle oil on sourdough — a luxurious twist on a beloved classic.</div>
+        <div class="card-footer">
+          <div class="card-price">₹340 <span>/ piece</span></div>
+          <button class="card-add" aria-label="Add to order">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /menu-grid -->
+</section>
+
+<!-- ═══════════════════════════════════
+     ABOUT
+═══════════════════════════════════ -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+
+    <div class="about-visual" data-reveal="left">
+      <!-- Small accent photo: barista pouring latte art -->
+      <div class="about-accent-img" style="padding:0;overflow:hidden;">
+        <img
+          src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=400&h=400&fit=crop&auto=format&q=80"
+          alt="Barista crafting latte art"
+          style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;filter:brightness(0.85) saturate(1.1);">
+      </div>
+      <!-- Main tall portrait photo: cosy café interior -->
+      <div class="about-img-frame" style="padding:0;overflow:hidden;">
+        <img
+          src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&h=900&fit=crop&auto=format&q=80"
+          alt="NIOR Café warm interior ambience"
+          style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.78) saturate(1.15);">
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-inner">
+          <span class="num">4.8</span>
+          <span class="lbl">Rated</span>
+          <span style="font-size:.8rem;color:var(--espresso)">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content" data-reveal="right">
+      <span class="section-label">Our Story</span>
+      <h2>Born from a <em style="font-style:italic;color:var(--gold)">Passion</em><br>for Perfect Coffee</h2>
+      <div class="gold-line left"></div>
+      <p>NIOR was born from a simple belief — that exceptional coffee deserves an exceptional setting. Nestled in Niti Khand, Indirapuram, we are more than a café; we are a destination for those who live with intention.</p>
+      <p>Every bean is sourced from farms we know by name. Every recipe is perfected over weeks of tasting, refining, and obsessing. Our space is designed to feel like a pause — a beautifully crafted moment in your day.</p>
+      <div class="about-pillars">
+        <div class="pillar"><div class="pillar-icon">🫘</div><h4>Single Origin</h4><p>Traceable beans from farms we trust personally.</p></div>
+        <div class="pillar"><div class="pillar-icon">🔥</div><h4>In-House Roasts</h4><p>Fresh roasted weekly for peak flavour.</p></div>
+        <div class="pillar"><div class="pillar-icon">🌿</div><h4>Sustainable</h4><p>Eco-conscious practices, zero-waste kitchen.</p></div>
+        <div class="pillar"><div class="pillar-icon">👨‍🍳</div><h4>Trained Baristas</h4><p>SCA certified, relentlessly craft-focused.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SERVICES
+═══════════════════════════════════ -->
+<section class="services-section" id="services">
+  <div class="section-header" data-reveal>
+    <span class="section-label">What We Offer</span>
+    <h2>An <em style="font-style:italic;color:var(--gold)">Experience</em><br>Beyond Coffee</h2>
+    <div class="gold-line"></div>
+    <p style="color:rgba(245,237,224,.5);max-width:480px;margin:0 auto">Every service curated to make your visit extraordinary.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" data-reveal><span class="service-icon">🪑</span><h3>Dine-In Experience</h3><p>Plush seating, ambient lighting, and a menu that rewards lingering.</p></div>
+    <div class="service-card" data-reveal><span class="service-icon">🛵</span><h3>Takeaway &amp; Delivery</h3><p>Order on Zomato or Swiggy — delivered under 30 minutes in Indirapuram.</p></div>
+    <div class="service-card" data-reveal><span class="service-icon">📶</span><h3>High-Speed WiFi</h3><p>Blazing fast, reliable internet — a favourite remote workspace for professionals.</p></div>
+    <div class="service-card" data-reveal><span class="service-icon">🌳</span><h3>Outdoor Seating</h3><p>Breathe fresh air with your morning brew on our open terrace.</p></div>
+    <div class="service-card" data-reveal><span class="service-icon">🎉</span><h3>Private Events</h3><p>Birthdays, launches, anniversaries. We transform NIOR into your personal venue.</p></div>
+    <div class="service-card" data-reveal><span class="service-icon">☕</span><h3>Coffee Workshops</h3><p>Learn espresso, latte art, and pour-over from our SCA certified barista team.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     GALLERY
+═══════════════════════════════════ -->
+<section class="gallery-section" id="gallery">
+  <div style="text-align:center" data-reveal>
+    <span class="section-label">Visual Stories</span>
+    <h2>Life at <em style="font-style:italic;color:var(--gold)">NIOR</em></h2>
+    <div class="gold-line"></div>
+    <p style="color:rgba(245,237,224,.5);max-width:480px;margin:0 auto">Every corner, every cup, every moment — carefully curated for your senses.</p>
+  </div>
+  <div class="gallery-grid" data-reveal>
+
+    <!-- 1: Large hero — barista latte art pour (spans 2×2) -->
+    <div class="gallery-item">
+      <div class="gallery-inner" style="padding:0;">
+        <img
+          src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=900&h=900&fit=crop&auto=format&q=80"
+          alt="Barista creating latte art — Morning Pour"
+          loading="lazy"
+          style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;filter:brightness(0.82) saturate(1.15);">
+      </div>
+      <div class="gallery-overlay"><span>Morning Pour</span></div>
+    </div>
+
+    <!-- 2: Coffee beans close-up -->
+    <div class="gallery-item">
+      <div class="gallery-inner" style="padding:0;">
+        <img
+          src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&h=600&fit=crop&auto=format&q=80"
+          alt="Fresh roasted coffee beans — Origin Beans"
+          loading="lazy"
+          style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;filter:brightness(0.82) saturate(1.15);">
+      </div>
+      <div class="gallery-overlay"><span>Origin Beans</span></div>
+    </div>
+
+    <!-- 3: Artisan cake / pastry -->
+    <div class="gallery-item">
+      <div class="gallery-inner" style="padding:0;">
+        <img
+          src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&h=600&fit=crop&auto=format&q=80"
+          alt="Artisan pastry display — Artisan Cakes"
+          loading="lazy"
+          style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;filter:brightness(0.82) saturate(1.15);">
+      </div>
+      <div class="gallery-overlay"><span>Artisan Cakes</span></div>
+    </div>
+
+    <!-- 4: Café interior evening mood -->
+    <div class="gallery-item">
+      <div class="gallery-inner" style="padding:0;">
+        <img
+          src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&h=530&fit=crop&auto=format&q=80"
+          alt="Warm café interior in the evening — Evening Ambience"
+          loading="lazy"
+          style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;filter:brightness(0.78) saturate(1.1);">
+      </div>
+      <div class="gallery-overlay"><span>Evening Ambience</span></div>
+    </div>
+
+    <!-- 5: Cold brew / iced coffee -->
+    <div class="gallery-item">
+      <div class="gallery-inner" style="padding:0;">
+        <img
+          src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=700&h=530&fit=crop&auto=format&q=80"
+          alt="Iced cold brew in a glass — Cold Brew Bar"
+          loading="lazy"
+          style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;filter:brightness(0.82) saturate(1.15);">
+      </div>
+      <div class="gallery-overlay"><span>Cold Brew Bar</span></div>
+    </div>
+
+    <!-- 6: Wide — coffee + journal lifestyle (spans 2 cols) -->
+    <div class="gallery-item">
+      <div class="gallery-inner" style="padding:0;">
+        <img
+          src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=1200&h=600&fit=crop&auto=format&q=80"
+          alt="Coffee lifestyle — The NIOR Experience"
+          loading="lazy"
+          style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;filter:brightness(0.78) saturate(1.1);">
+      </div>
+      <div class="gallery-overlay"><span>The NIOR Experience</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════ -->
+<section class="testimonials-section" id="testimonials">
+  <div style="text-align:center" data-reveal>
+    <span class="section-label">What Guests Say</span>
+    <h2>Stories of <em style="font-style:italic;color:var(--gold)">Delight</em></h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="testimonials-track-wrap" data-reveal>
+    <div class="testimonials-track" id="tTrack">
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">NIOR is hands down the best café in Indirapuram. The cold brew is extraordinary and the ambience feels like a five-star lounge.</p>
+        <div class="t-author"><div class="t-avatar">P</div><div><div class="t-name">Priya Mehta</div><div class="t-role">Food Blogger, Ghaziabad</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">I come every Sunday for the pancakes and a cortado. The staff remembers your order — that's the mark of real hospitality.</p>
+        <div class="t-author"><div class="t-avatar">R</div><div><div class="t-name">Rahul Sharma</div><div class="t-role">Architect, Niti Khand</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">Hosted our brand launch here. Flawless execution, stunning space, and the coffee workshop was a massive hit with the entire team.</p>
+        <div class="t-author"><div class="t-avatar">A</div><div><div class="t-name">Anika Joshi</div><div class="t-role">Brand Manager, Delhi</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">The dark chocolate torte is unreal. Paired with the NIOR Espresso Noir — quality that rivals South Delhi's finest cafés.</p>
+        <div class="t-author"><div class="t-avatar">S</div><div><div class="t-name">Siddharth Kapoor</div><div class="t-role">Chef, Ghaziabad</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">Remote worker's paradise. Fast WiFi, addictive matcha lattes, and nobody rushes you. My permanent office away from office.</p>
+        <div class="t-author"><div class="t-avatar">N</div><div><div class="t-name">Neha Gupta</div><div class="t-role">Freelance Designer</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slider-controls">
+    <button class="slider-btn" id="tPrev">←</button>
+    <div class="slider-dots">
+      <div class="slider-dot active" data-i="0"></div>
+      <div class="slider-dot"        data-i="1"></div>
+      <div class="slider-dot"        data-i="2"></div>
+    </div>
+    <button class="slider-btn" id="tNext">→</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     OPENING HOURS
+═══════════════════════════════════ -->
+<section class="hours-section" id="hours">
+  <div class="hours-inner" data-reveal>
+    <span class="section-label">Visit Us</span>
+    <h2>Opening <em style="font-style:italic;color:var(--gold)">Hours</em></h2>
+    <div class="gold-line"></div>
+    <div class="hours-grid">
+      <div class="hours-row">
+        <div><div class="hours-day">Monday – Friday</div><div style="font-size:.72rem;color:rgba(245,237,224,.4);margin-top:.2rem">Weekdays</div></div>
+        <div style="text-align:right"><div class="hours-time"><span class="hours-status"></span>8:00 AM – 10:00 PM</div></div>
+      </div>
+      <div class="hours-row">
+        <div><div class="hours-day">Saturday</div><div style="font-size:.72rem;color:rgba(245,237,224,.4);margin-top:.2rem">Weekend</div></div>
+        <div style="text-align:right"><div class="hours-time"><span class="hours-status"></span>8:00 AM – 11:30 PM</div></div>
+      </div>
+      <div class="hours-row">
+        <div><div class="hours-day">Sunday</div><div style="font-size:.72rem;color:rgba(245,237,224,.4);margin-top:.2rem">Brunch Day</div></div>
+        <div style="text-align:right"><div class="hours-time"><span class="hours-status"></span>9:00 AM – 10:00 PM</div></div>
+      </div>
+      <div class="hours-row" style="border-color:rgba(212,168,67,.2)">
+        <div><div class="hours-day" style="color:var(--gold)">Kitchen Hours</div><div style="font-size:.72rem;color:rgba(245,237,224,.4);margin-top:.2rem">Hot Food</div></div>
+        <div style="text-align:right"><div class="hours-time">8:00 AM – 9:30 PM</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     RESERVATION
+═══════════════════════════════════ -->
+<section class="reservation-section" id="reservation">
+  <div class="reservation-inner">
+
+    <div class="reservation-info" data-reveal="left">
+      <span class="section-label">Book Your Table</span>
+      <h2>Reserve Your <em style="font-style:italic;color:var(--gold)">Moment</em></h2>
+      <div class="gold-line left"></div>
+      <p>Whether it's a morning ritual, a business meeting, or a special celebration — we'll have your table perfectly set.</p>
+      <div class="reservation-perks">
+        <div class="perk"><div class="perk-dot"></div>Instant confirmation via WhatsApp</div>
+        <div class="perk"><div class="perk-dot"></div>Flexible cancellation up to 2 hours prior</div>
+        <div class="perk"><div class="perk-dot"></div>Special arrangements for occasions</div>
+        <div class="perk"><div class="perk-dot"></div>Outdoor &amp; indoor seating options</div>
+        <div class="perk"><div class="perk-dot"></div>Private event booking available</div>
+      </div>
+    </div>
+
+    <div class="reservation-form" data-reveal="right">
+      <h3>Make a Reservation</h3>
+      <span class="form-subtitle">✦ &nbsp;Tables available daily</span>
+
+      <div id="reserveForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text"  id="rName"  placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel"   id="rPhone" placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="form-group full">
+            <label>Email Address</label>
+            <input type="email" id="rEmail" placeholder="email@example.com">
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date"  id="rDate">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select id="rTime">
+              <option value="">Select time</option>
+              <option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option>
+              <option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option>
+              <option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option>
+              <option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option>
+              <option>8:00 PM</option><option>9:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Number of Guests</label>
+            <select id="rGuests">
+              <option value="">Select guests</option>
+              <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+              <option>4 Guests</option><option>5 Guests</option><option>6 Guests</option>
+              <option>7+ Guests (Private Enquiry)</option>
+            </select>
+          </div>
+        </div>
+        <button class="form-submit" onclick="submitReservation()">✦ Reserve My Table</button>
+      </div>
+
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">✅</div>
+        <h4>Reservation Confirmed!</h4>
+        <p>We'll send a WhatsApp confirmation shortly. See you at NIOR!</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     CONTACT + MAP
+═══════════════════════════════════ -->
+<section class="contact-section" id="contact">
+  <div style="text-align:center;margin-bottom:4rem" data-reveal>
+    <span class="section-label">Find Us</span>
+    <h2>Come <em style="font-style:italic;color:var(--gold)">Visit</em> Us</h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="contact-inner">
+
+    <div data-reveal="left">
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <div class="label">Address</div>
+            <div class="value">Niti Khand 1, Indirapuram<small>Ghaziabad, Uttar Pradesh</small></div>
+          </div>
+        </div>
+        <a href="tel:+919999999999" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text"><div class="label">Call Us</div><div class="value">+91 99999 99999</div></div>
+        </a>
+        <a href="mailto:hello@niorcafe.in" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-item-text"><div class="label">Email</div><div class="value">hello@niorcafe.in</div></div>
+        </a>
+      </div>
+      <div class="delivery-links">
+        <a href="#" class="delivery-link link-z">🔴 Order on Zomato</a>
+        <a href="#" class="delivery-link link-s">🟠 Order on Swiggy</a>
+      </div>
+    </div>
+
+    <div class="map-container" data-reveal="right">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.3!2d77.3783!3d28.6692!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5a4d3b8a7b7%3A0x5b8de7b87edb1e6a!2sNiti+Khand+1%2C+Indirapuram%2C+Ghaziabad!5e0!3m2!1sen!2sin!4v1234567890"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="NIOR Café location">
+      </iframe>
+      <div class="map-overlay">
+        <div class="cafe-name">☕ NIOR Café</div>
+        <div class="cafe-addr">Niti Khand 1, Indirapuram</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <span class="logo">NIOR</span>
+      <span class="tagline">Café &amp; Roastery</span>
+      <p>Crafted coffee and elevated experiences in the heart of Indirapuram, Ghaziabad.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="X / Twitter">𝕏</a>
+        <a href="#" class="social-link" aria-label="Facebook">𝔽</a>
+        <a href="#" class="social-link" aria-label="Instagram">📸</a>
+        <a href="#" class="social-link" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#reservation">Reservations</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="#">Niti Khand 1, Indirapuram</a></li>
+        <li><a href="#">Ghaziabad, U.P.</a></li>
+        <li><a href="tel:+919999999999">+91 99999 99999</a></li>
+        <li><a href="mailto:hello@niorcafe.in">hello@niorcafe.in</a></li>
+        <li><a href="#">Order on Zomato</a></li>
+        <li><a href="#">Order on Swiggy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p style="font-size:.8rem;color:rgba(245,237,224,.4);margin-bottom:1rem;line-height:1.6">
+        Get exclusive offers, new menu drops, and events straight to your inbox.
+      </p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email address">
+        <button>Subscribe →</button>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NIOR Café &amp; Roastery. All rights reserved. · Niti Khand 1, Indirapuram, Ghaziabad</p>
+    <p>Crafted with ♥ in Indirapuram</p>
+  </div>
+</footer>
+
+<!-- ── Floating action buttons ── -->
+<div class="floating-reserve">
+  <a href="https://wa.me/919999999999?text=Hi%20NIOR%20Cafe%2C%20I%20would%20like%20to%20make%20a%20reservation"
+     class="float-btn float-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a href="#reservation" class="float-btn float-reserve">✦ Reserve Table</a>
+</div>
+
+<!-- ── JS (external) ── -->
+<script src="script.js"></script>
+</body>
+</html>
